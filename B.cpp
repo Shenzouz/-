@@ -2,29 +2,79 @@
 using namespace std;
 
 static const int maximum = 100005;
-long long arr[maximum];
-
-struct cmp{
-    bool operator()(const long long& a,const long long& b) const{
-        return a > b;
-    }
-};
+int arr[maximum];
 
 int main(){
     cin.tie(nullptr)->sync_with_stdio(false);
-    int n,m,k;
-    cin >> n >> m >> k;
-    for(int i = 1;i <= n;i ++){
-        cin >> arr[i];
-    }
-    long long ans = n;
-    priority_queue<long long,vector<long long>,cmp> heap;
-    for(int i = 2;i <= n;i ++){
-        heap.push(arr[i] - arr[i - 1] - 1);
-    }
-    for(int cnt = 0;cnt < n - k;cnt ++){
-        ans += heap.top();
-        heap.pop();
-    }
-    cout << ans << "\n";
+    int T;
+    cin >> T;
+    while(T --){
+        int n;
+        cin >> n;
+        int cnt1 = 0,cnt0 = 0;
+        int even1 = 0,even2 = 0;
+        for(int i = 0;i < n;i ++){
+            int key;
+            cin >> key;
+            if(key % 2 == 1){
+                arr[cnt1 ++] = key;
+            }
+            else{
+                cnt0 ++;
+                even2 = even1;
+                even1 = key;
+            }
+        }
+        if(cnt0 >= 2){
+            cout << even2 << " " << even1 << "\n";
+            continue;
+        }
+        if(cnt0 == 1){
+            bool flag = false;
+            int ans1 = 0,ans2 = 0;
+            for(int i = 0;i < cnt1;i ++){
+                if(even1 > arr[i]){ 
+                    if((even1 % arr[i]) % 2 == 0){
+                        flag = true;
+                        ans1 = arr[i],ans2 = even1;
+                    }
+                }
+                else{
+                    break;
+                }
+            }
+            if(flag){
+                cout << ans1 << " " << ans2 << "\n";
+                continue;
+            }
+        }
+        if(cnt1 <= 200){
+            bool flag = false;
+            for(int i = 0;i < cnt1;i ++){
+                for(int j = i + 1;j < cnt1;j ++){
+                    if((arr[j] % arr[i]) % 2 == 0){
+                        flag = true;
+                        cout << arr[i] << " " << arr[j] << "\n";
+                    }
+                    if(flag){
+                        break;
+                    }
+                }
+                if(flag){
+                    break;
+                }
+            }
+            if(!flag){
+                cout << -1 << "\n";
+            }
+        }
+        else{
+            for(int i = 1;i < cnt1;i ++){
+                if((arr[i] % arr[i - 1]) % 2 == 0){
+                    cout << arr[i - 1] << " " << arr[i] << "\n";
+                    break;
+                }
+            }
+        }
+    }  
 }
